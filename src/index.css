@@ -6,9 +6,24 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+@variant dark (&:where(.dark, .dark *));
+
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+  
+  /* Force dark mode if the class is present */
+  .dark {
+    color-scheme: dark;
+  }
+  
+  body {
+    @apply bg-white text-zinc-900 transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-zinc-950 text-zinc-100;
   }
 }
 

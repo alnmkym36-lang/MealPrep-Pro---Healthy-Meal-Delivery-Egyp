@@ -118,8 +118,7 @@ const Header = ({ toggleLang, toggleTheme, theme }: { toggleLang: () => void, to
 
   return (
     <header className={cn(
-      'fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-4',
-      isScrolled ? 'bg-white/80 dark:bg-black/80 backdrop-blur-md shadow-sm' : 'bg-transparent'
+      'fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-4 bg-white/90 dark:bg-black/90 backdrop-blur-md shadow-sm'
     )}>
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <a href="#" className="text-2xl font-black text-emerald-600 flex items-center gap-2">
@@ -261,15 +260,15 @@ const Hero = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
             <div className="absolute bottom-8 left-8 right-8">
               <Card className="p-4 bg-white/90 dark:bg-black/80 backdrop-blur-md border-none">
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-4 flex-row-reverse">
                   <div className="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center text-white">
                     <Zap className="w-6 h-6" />
                   </div>
-                  <div>
+                  <div className="flex-grow text-right">
                     <p className="text-sm font-bold">{t('hero.nextDelivery')}</p>
                     <p className="text-xs opacity-70">{t('hero.tomorrow')}</p>
                   </div>
-                  <div className="ml-auto">
+                  <div className="mr-auto">
                     <span className="px-2 py-1 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold uppercase">{t('hero.onTrack')}</span>
                   </div>
                 </div>
@@ -805,7 +804,8 @@ const Footer = () => {
 
 const WhatsAppButton = () => {
   const { i18n } = useTranslation();
-  const text = i18n.language === 'ar' 
+  const isRtl = i18n.language === 'ar';
+  const text = isRtl 
     ? "أهلاً، عايز أستفسر عن اشتراك MealPrep Pro"
     : "Hi, I’d like to ask about MealPrep Pro subscription";
   return (
@@ -813,7 +813,10 @@ const WhatsAppButton = () => {
       href={`https://wa.me/201119241396?text=${encodeURIComponent(text)}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-8 right-8 z-50 w-16 h-16 bg-[#25D366] text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform active:scale-95"
+      className={cn(
+        "fixed bottom-8 z-50 w-16 h-16 bg-[#25D366] text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform active:scale-95",
+        isRtl ? "left-8" : "right-8"
+      )}
       aria-label="Contact on WhatsApp"
     >
       <MessageCircle className="w-8 h-8" />
@@ -838,7 +841,7 @@ export default function App() {
   }, [i18n.language]);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-sans selection:bg-emerald-200 selection:text-emerald-900">
+    <div className="min-h-screen font-sans selection:bg-emerald-200 selection:text-emerald-900 transition-colors duration-500">
       <Header theme={theme} toggleTheme={toggleTheme} toggleLang={toggleLang} />
       
       <main>
