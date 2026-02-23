@@ -1,11 +1,50 @@
-<div align="center">
+# MealPrep Pro - Healthy Meal Delivery Egypt
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Production-ready landing page for a healthy prepared meal delivery subscription service in Egypt.
 
-  <h1>Built with AI Studio</h2>
+## Features
+- **Bilingual Support**: Full Arabic (Egyptian friendly) and English UI with RTL/LTR support.
+- **Dark Mode**: Persistent dark mode toggle.
+- **Responsive Design**: Mobile-first, optimized for all screen sizes.
+- **Animations**: Smooth, subtle animations using Framer Motion.
+- **Functional Forms**: Lead capture form with WhatsApp and Email follow-ups.
+- **Real Contact Info**: Integrated with real phone, email, and WhatsApp links.
+- **SEO Optimized**: Metadata and structured data ready.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Tech Stack
+- React 19 (Vite)
+- Tailwind CSS 4
+- Framer Motion
+- i18next
+- Lucide React
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Getting Started
 
-</div>
+### 1. Install Dependencies
+```bash
+npm install
+```
+
+### 2. Setup Images
+This script downloads royalty-free placeholder images for meals and lifestyle sections.
+```bash
+npm run setup:images
+```
+
+### 3. Run Development Server
+```bash
+npm run dev
+```
+
+### 4. Build for Production
+```bash
+npm run build
+```
+
+## Environment Variables
+No external API keys are required for the basic functionality. The Gemini API key is handled automatically by the platform if needed for future AI features.
+
+## Contact
+- Phone: +201119241396
+- Email: alnmkym36@gmail.com
+- WhatsApp: https://wa.me/201119241396

@@ -1,0 +1,7 @@
+{
+  "name": "MealPrep Pro - Healthy Meal Delivery Egypt",
+  "description": "Premium healthy prepared meal delivery subscription service in Egypt. Chef-prepared meals delivered daily to your home or office.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
